@@ -1,5 +1,6 @@
 import subprocess
 import util
+from pathlib import Path
 
 def main():
     autor = "julianoPinheiro" #input("Digite sua matricula: ")
@@ -46,13 +47,32 @@ def main():
       capture_output=True,
       text=True
     )
- 
+    
     for linha in linhas_logs_criado.stdout.splitlines():
       print(linha)
-      
-    print("---------------------------------------------")  
-      
-    for linha in linhas_logs_modificado.stdout.splitlines():
+    
+    print("---------------------SEPADRADO------------------------")
+    
+    nome_pasta_name_space = Path.cwd().name
+    print(nome_pasta_name_space)
+ 
+    hash_comite = ""
+    data_comite = ""
+    msg_comite = ""
+    
+    linhas_logs_formatada = []
+    
+    for linha in linhas_logs_criado.stdout.splitlines():
+      if(linha.startswith(">")):
+        hash_comite, data_comite, msg_comite = linha.split(" ", 2)
+      elif (linha.startswith("A")):
+        # parei aqui náo sei como fazer o replace dessa linha  
+        prefixo_linha_nome_projeto = linha.replace("A       ",  "")  
+        linhas_logs_formatada.append(prefixo_linha_nome_projeto+"#"+hash_comite[1:])
+          
+    print("total de arquivos: " + str(len(linhas_logs_formatada)))   
+       
+    for linha in linhas_logs_formatada:
       print(linha)
 
 main()
